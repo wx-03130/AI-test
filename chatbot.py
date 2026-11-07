@@ -1,5 +1,5 @@
 
-# 安裝一下依賴：
+# 安裝一下依賴：pip install -r requirements.txt
 
 import os
 import gradio as gr
