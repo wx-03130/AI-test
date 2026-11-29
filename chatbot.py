@@ -19,6 +19,8 @@ def predict(message, history):
         messages=messages,
         stream=True,          # 打开流式输出
     ):
+        if not chunk.choices:
+            continue
         reply["content"] += chunk.choices[0].delta.content or ""
         yield reply           # 每收到一段就刷新页面
 gr.ChatInterface(predict, title="我的第一个 AI 应用").launch(
