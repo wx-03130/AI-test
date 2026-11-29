@@ -24,5 +24,7 @@ def predict(message, history):
         reply["content"] += chunk.choices[0].delta.content or ""
         yield reply           # 每收到一段就刷新页面
 gr.ChatInterface(predict, title="我的第一个 AI 应用").launch(
-    share=True
+    share=True,
+    share_server_address="gradio-live.com:7000",
+    share_server_protocol="https",
 )
